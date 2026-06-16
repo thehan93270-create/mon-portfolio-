@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Ranawana Withanage Thehan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F4F3EE;
+  --ink: #14201C;
+  --ink-soft: #45524D;
+  --ink-muted: #8A958F;
+  --line: #DAE0D8;
+  --accent: #2F5D50;
+  --accent-soft: #DDE7DF;
+  --sage: #2F5D50;
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent-soft); }
+
+/* ── NAV ── */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  z-index: 100;
+  background: rgba(250, 248, 243, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+.topnav.scrolled { border-color: var(--line); }
+
+.nav-mark {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 2.25rem; }
+.nav-links a {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  background: none; border: none;
+  cursor: pointer; color: var(--ink);
+  padding: 4px;
+}
+.nav-toggle svg { width: 22px; height: 22px; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 3rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--ink);
+  max-width: 920px;
+  margin-bottom: 2.5rem;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-byline {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 540px;
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+.hero-byline strong { color: var(--ink); font-weight: 500; }
+
+.hero-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  font-size: 12.5px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--ink-soft);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2.5rem; left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.5px;
+}
+.scroll-cue .line {
+  width: 32px; height: 1px;
+  background: var(--ink-muted);
+}
+
+/* ── PROFILE SECTION ── */
+.profile-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 3rem;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.profile-card {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+
+.profile-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-photo-fallback {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.profile-name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.profile-name em { font-style: italic; color: var(--accent); }
+
+.profile-loc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 1.75rem;
+}
+
+.profile-block { margin-bottom: 1.75rem; }
+.profile-block h4 {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.profile-block p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.profile-block ul { list-style: none; }
+.profile-block li {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  padding: 4px 0 4px 14px;
+  position: relative;
+  line-height: 1.6;
+}
+.profile-block li::before {
+  content: '—';
+  position: absolute;
+  left: 0; color: var(--accent);
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  background: var(--accent-soft);
+  color: #1D3D34;
+  border-radius: 4px;
+}
+
+.profile-content h2 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1.75rem;
+}
+.profile-content h2 em { font-style: italic; color: var(--accent); }
+
+.profile-content > p {
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+}
+.profile-content > p strong { color: var(--ink); font-weight: 500; }
+
+.exp-block {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.exp-role {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.exp-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.exp-item {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 10px;
+  padding-left: 0;
+}
+.exp-item strong { color: var(--ink); font-weight: 500; }
+
+/* ── INTRO TO ACTIVITIES ── */
+.activities-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 3rem 2rem;
+  border-top: 1px solid var(--line);
+}
+.activities-intro h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 760px;
+}
+.activities-intro h2 em { font-style: italic; color: var(--accent); }
+.activities-intro p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-top: 1.5rem;
+  line-height: 1.85;
+}
+
+.section-label {
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+/* ── ACTIVITY BLOCKS ── */
+.activity {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 3rem;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.activity-num {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--accent-soft);
+  line-height: 1;
+}
+
+.activity-tag {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.activity-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.activity-subtitle {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+  font-family: var(--font-serif);
+}
+
+.activity-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--accent);
+  padding-left: 1.5rem;
+  margin: 1.75rem 0 2rem;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.activity-body p {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  max-width: 680px;
+  margin-bottom: 1.25rem;
+}
+.activity-body p strong { color: var(--ink); font-weight: 500; }
+.activity-body p em { font-style: italic; }
+
+.activity-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin: 1.75rem 0;
+  flex-wrap: wrap;
+}
+.activity-stat {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.activity-stat strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.activity-image {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 2rem 0;
+  background: var(--accent-soft);
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.activity-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.activity-image-placeholder {
+  font-size: 13px;
+  color: #8B5A2E;
+  text-align: center;
+  padding: 2rem;
+}
+.activity-image-placeholder svg { width: 28px; height: 28px; margin-bottom: 8px; opacity: 0.6; }
+
+.activity-takeaway {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  max-width: 680px;
+}
+.activity-takeaway strong {
+  display: inline;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.comp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.comp-chip {
+  font-size: 11.5px;
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ── PLACEHOLDER ACTIVITY ── */
+.activity-placeholder {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 3rem;
+  border-top: 1px solid var(--line);
+}
+.placeholder-box {
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 2rem;
+  font-size: 14px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.placeholder-box svg { width: 22px; height: 22px; flex-shrink: 0; opacity: 0.5; }
+.placeholder-box strong { color: var(--ink-soft); font-weight: 500; }
+
+/* ── CLOSING ── */
+.closing {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 7rem 3rem 8rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.closing h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 2rem;
+}
+.closing h2 em { font-style: italic; color: var(--accent); }
+
+.closing-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  position: relative;
+  padding: 0 2rem;
+}
+.closing-quote::before, .closing-quote::after {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--accent-soft);
+  position: absolute;
+}
+.closing-quote::before { content: '"'; left: -5px; top: -10px; }
+.closing-quote::after { content: '"'; right: -5px; bottom: -28px; }
+
+.closing-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+.closing-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 30px;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.closing-btn svg { width: 15px; height: 15px; }
+.closing-btn:hover { background: var(--ink); color: var(--cream); }
+.closing-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+.closing-btn.primary:hover { background: #1D3D34; }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ── MOBILE MENU ── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--cream);
+  z-index: 200;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mobile-close {
+  position: absolute;
+  top: 1.75rem; right: 2rem;
+  background: none; border: none;
+  cursor: pointer; color: var(--ink);
+}
+.mobile-close svg { width: 24px; height: 24px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .topnav { padding: 1.25rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .scroll-cue { left: 1.5rem; }
+
+  .profile-section { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+  .profile-card { position: static; max-width: 220px; }
+
+  .activities-intro { padding: 4rem 1.5rem 1rem; }
+
+  .activity, .activity-placeholder { grid-template-columns: 1fr; padding: 3.5rem 1.5rem; gap: 1.25rem; }
+  .activity-num { font-size: 2.5rem; }
+
+  .closing { padding: 5rem 1.5rem 6rem; }
+  .site-footer { padding: 2rem 1.5rem; flex-direction: column; gap: 10px; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .activity-stats { gap: 1.5rem; }
+  .closing-links { flex-direction: column; width: 100%; }
+  .closing-btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <a href="#top" class="nav-mark">TRW</a>
+  <div class="nav-links">
+    <a href="#profil">Profil</a>
+    <a href="#shuttle">Shuttle International</a>
+    <a href="#jpros">JPROS</a>
+    <a href="#vtc">VTC</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-toggle" onclick="openMobileMenu()" aria-label="Menu">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Fermer">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <a href="#profil" onclick="closeMobileMenu()">Profil</a>
+  <a href="#shuttle" onclick="closeMobileMenu()">Shuttle International</a>
+  <a href="#jpros" onclick="closeMobileMenu()">JPROS</a>
+  <a href="#vtc" onclick="closeMobileMenu()">VTC</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-eyebrow">Ranawana Withanage Thehan · 2025–2026</div>
+  <h1 class="hero-title">Apprendre à <em>décider.</em></h1>
+  <p class="hero-byline">
+    <strong>Ranawana Withanage Thehan</strong> — Étudiant en BUT GEA, parcours GEMA,<br>
+    IUT de Sceaux · Université Paris-Saclay.
+  </p>
+  <p class="hero-byline">
+    Cette année, j'ai chiffré un projet de A à Z, fait parler les données d'un événement étudiant, et géré ma propre entreprise au quotidien.
+  </p>
+  <div class="hero-meta">
+    <span class="meta-pill">BUT GEA — Parcours GEMA</span>
+    <span class="meta-pill">Fondateur d'entreprise VTC</span>
+    <span class="meta-pill">2ème année</span>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Défiler</div>
+</header>
+
+<section class="profile-section" id="profil">
+  <div class="profile-card">
+    <div class="profile-photo" id="profilePhoto">
+      <span class="profile-photo-fallback">TRW</span>
+    </div>
+    <div class="profile-name">Ranawana Withanage <em>Thehan</em></div>
+    <div class="profile-loc">📍 Île-de-France &nbsp; ✉️ via LinkedIn</div>
+
+    <div class="profile-block">
+      <h4>Formation</h4>
+      <p><strong>BUT GEA — Parcours GEMA</strong><br>IUT de Sceaux · Université Paris-Saclay</p>
+    </div>
+
+    <div class="profile-block">
+      <h4>Domaines</h4>
+      <ul>
+        <li>Gestion entrepreneuriale</li>
+        <li>Management des activités</li>
+        <li>Pilotage financier</li>
+      </ul>
+    </div>
+
+    <div class="profile-block">
+      <h4>Compétences</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Business plan</span>
+        <span class="skill-tag">Gestion client B2B</span>
+        <span class="skill-tag">Anglais professionnel</span>
+        <span class="skill-tag">Pilotage logistique</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-content">
+    <h2>De la théorie <em>à la décision.</em></h2>
+    <p>
+      Un business plan construit de zéro, l'analyse des données d'un événement étudiant, et la gestion quotidienne de ma propre entreprise : trois contextes très différents, mais un même apprentissage au cœur de chacun — <strong>décider quand les ressources sont limitées et que le résultat dépend de moi.</strong>
+    </p>
+    <p>
+      Mon stage chez <strong>PAUL Roissy TGV (Groupe Areas)</strong> m'a aussi confronté à la gestion opérationnelle en conditions réelles, mais c'est surtout ma double posture étudiant-entrepreneur qui a façonné mon regard sur le management cette année.
+    </p>
+
+    <div class="exp-block">
+      <div class="exp-role">Fondateur & gérant</div>
+      <div class="exp-sub">Entreprise de transport VTC · Île-de-France · En cours</div>
+      <div class="exp-item"><strong>Gestion opérationnelle</strong> — Coordination logistique multi-véhicules, gestion des devis et de la facturation, suivi de la rentabilité.</div>
+      <div class="exp-item"><strong>Relation client B2B</strong> — Communication professionnelle bilingue, suivi de clients récurrents, gestion des engagements contractuels.</div>
+      <div class="exp-item"><strong>Prise de décision</strong> — Arbitrages quotidiens sur les missions, les tarifs et les priorités, sans filet.</div>
+    </div>
+  </div>
+</section>
+
+<section class="activities-intro">
+  <div class="section-label">Activités sélectionnées</div>
+  <h2>Trois contextes, un même <em>réflexe à construire.</em></h2>
+  <p>Voici un focus sur trois activités de mon année : chacune m'a forcé à passer du raisonnement à la décision concrète, avec des enjeux différents.</p>
+</section>
+
+<article class="activity" id="shuttle">
+  <div class="activity-num">01</div>
+  <div>
+    <div class="activity-tag">SAé — Business plan</div>
+    <h2 class="activity-title">Shuttle International</h2>
+    <div class="activity-subtitle">Construire un projet viable, chiffre par chiffre</div>
+
+    <div class="activity-quote">
+      « Un business plan, ce n'est pas un exercice théorique : c'est la première fois où chaque choix doit être justifié par un chiffre. »
+    </div>
+
+    <div class="activity-body">
+      <p>
+        Dans le cadre de la SAé business plan, j'ai construit de A à Z le dossier de <strong>Shuttle International</strong>, un projet de création d'activité de transport. Il fallait passer de l'idée à un montage financier solide : étude de la demande, plan de financement, tableau d'amortissement, compte de résultat prévisionnel, et calcul du besoin en fonds de roulement.
+      </p>
+      <p>
+        Le plus difficile n'a pas été de produire les tableaux, mais de <strong>les rendre cohérents entre eux</strong> : un choix de financement modifie l'amortissement, qui modifie le résultat, qui modifie la capacité d'investissement. Comprendre ces liens, plutôt que de remplir des cases isolées, a été le vrai apprentissage.
+      </p>
+    </div>
+
+    <div class="activity-stats">
+      <div class="activity-stat"><strong>5+</strong>tableaux financiers liés</div>
+      <div class="activity-stat"><strong>1</strong>soutenance devant jury</div>
+    </div>
+
+    <div class="activity-image" id="img-shuttle">
+      <div class="activity-image-placeholder">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Capture à ajouter
+      </div>
+    </div>
+
+    <div class="activity-takeaway">
+      <strong>Bilan :</strong> savoir défendre un chiffre, c'est savoir expliquer la décision qui se cache derrière. C'est exactement ce que je fais aujourd'hui en gérant mon entreprise VTC.
+    </div>
+
+    <div class="comp-chips">
+      <span class="comp-chip">Analyser</span>
+      <span class="comp-chip">Décider</span>
+      <span class="comp-chip">Entreprendre</span>
+    </div>
+  </div>
+</article>
+
+<article class="activity" id="jpros">
+  <div class="activity-num">02</div>
+  <div>
+    <div class="activity-tag">Projet tutoré</div>
+    <h2 class="activity-title">JPROS 2025</h2>
+    <div class="activity-subtitle">Faire parler les données d'un événement étudiant</div>
+
+    <div class="activity-quote">
+      « Un sondage ne vaut rien tant qu'on n'a pas pris le temps de le lire vraiment — chiffre par chiffre, réponse par réponse. »
+    </div>
+
+    <div class="activity-body">
+      <p>
+        JPROS est un événement organisé chaque année pour les étudiants GEA et TC. Mon rôle : <strong>analyser les données du sondage</strong> collecté auprès des participants, en tirer des enseignements exploitables, puis les restituer de façon claire dans un rapport et une présentation orale devant jury.
+      </p>
+      <p>
+        Le travail en groupe a demandé une vraie coordination : il fallait répartir l'analyse, harmoniser les résultats de chacun, et construire un récit cohérent à partir de données parfois contradictoires. J'ai pris en charge le <strong>traitement statistique</strong> et la rédaction de plusieurs sections du rapport final.
+      </p>
+    </div>
+
+    <div class="activity-image" id="img-jpros">
+      <div class="activity-image-placeholder">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Capture à ajouter
+      </div>
+    </div>
+
+    <div class="activity-takeaway">
+      <strong>Bilan :</strong> les données ne disent rien tant qu'on ne leur pose pas les bonnes questions. Et travailler en équipe sur un même jeu de données m'a appris à argumenter mes conclusions sans m'enfermer dans mon seul point de vue.
+    </div>
+
+    <div class="comp-chips">
+      <span class="comp-chip">Analyser</span>
+      <span class="comp-chip">Piloter</span>
+      <span class="comp-chip">Développer</span>
+    </div>
+  </div>
+</article>
+
+<article class="activity" id="vtc">
+  <div class="activity-num">03</div>
+  <div>
+    <div class="activity-tag">Activité entrepreneuriale</div>
+    <h2 class="activity-title">Mon entreprise VTC</h2>
+    <div class="activity-subtitle">Gérer une activité réelle, en parallèle des études</div>
+
+    <div class="activity-quote">
+      « À l'IUT, on apprend à analyser une décision. Dans mon entreprise, je n'ai pas le choix : je dois la prendre. »
+    </div>
+
+    <div class="activity-body">
+      <p>
+        En parallèle de mes études, j'ai fondé et je gère une entreprise de transport <strong>VTC</strong>. Ce n'est pas une simulation : chaque mission, chaque devis, chaque client géré a un impact réel sur l'activité. J'ai notamment coordonné des missions complexes — comme une opération multi-véhicules pour un client B2B lors d'un salon professionnel au Parc des Expositions de Villepinte.
+      </p>
+      <p>
+        Gérer cette activité m'a appris à <strong>négocier avec des clients professionnels</strong>, à rédiger des correspondances commerciales bilingues, à fixer des règles claires (politiques d'annulation, conditions tarifaires), et à arbitrer en temps réel entre plusieurs priorités logistiques.
+      </p>
+    </div>
+
+    <div class="activity-stats">
+      <div class="activity-stat"><strong>B2B</strong>clientèle professionnelle récurrente</div>
+      <div class="activity-stat"><strong>FR/EN</strong>communication bilingue</div>
+    </div>
+
+    <div class="activity-image" id="img-vtc">
+      <div class="activity-image-placeholder">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Capture à ajouter
+      </div>
+    </div>
+
+    <div class="activity-takeaway">
+      <strong>Bilan :</strong> diriger sa propre activité, c'est accepter qu'aucune décision n'est neutre. C'est cette responsabilité-là, plus que n'importe quel cours, qui m'a appris ce que veut vraiment dire « piloter ».
+    </div>
+
+    <div class="comp-chips">
+      <span class="comp-chip">Décider</span>
+      <span class="comp-chip">Piloter</span>
+      <span class="comp-chip">Entreprendre</span>
+      <span class="comp-chip">Développer</span>
+    </div>
+  </div>
+</article>
+
+<div class="activity-placeholder" id="placeholder-1">
+  <div class="activity-num" style="color: var(--line);">+</div>
+  <div class="placeholder-box">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+    <span><strong>Activité à venir</strong> — un nouvel emplacement sera ajouté ici avec tes prochaines réalisations.</span>
+  </div>
+</div>
+
+<section class="closing" id="contact">
+  <div class="section-label" style="justify-content:center; display:flex;">En guise de conclusion</div>
+  <h2>Le risque, meilleur <em>professeur de gestion.</em></h2>
+  <p class="closing-quote">
+    On ne devient pas gestionnaire en étudiant la gestion. On le devient le jour où une décision nous appartient vraiment — et qu'on doit en assumer le résultat.
+  </p>
+  <div class="closing-links">
+    <a class="closing-btn primary" href="https://www.linkedin.com/in/thehan-ranawana-withanage-b4b20733a/" target="_blank">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      LinkedIn
+    </a>
+    <a class="closing-btn" href="#top">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+      Retour en haut
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Ranawana Withanage Thehan — Portfolio 2025–2026</span>
+  <span>BUT GEA · IUT de Sceaux</span>
+</footer>
+
+<script>
+window.addEventListener('scroll', function() {
+  document.getElementById('topnav').classList.toggle('scrolled', window.scrollY > 20);
+});
+function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+</script>
+</body>
+</html>
